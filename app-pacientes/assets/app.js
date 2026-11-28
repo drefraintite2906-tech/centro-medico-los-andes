@@ -743,7 +743,7 @@
   /* ---------- Comidas (calorías del día) ---------- */
   var TIEMPOS = ["desayuno", "almuerzo", "merienda", "cena", "otro"];
   var TIEMPO_TXT = { desayuno: "Desayuno", almuerzo: "Almuerzo", merienda: "Merienda", cena: "Cena", otro: "Otro" };
-  var FUENTES_COMIDA = ["foto", "tabla", "manual"];
+  var FUENTES_COMIDA = ["foto", "porciones", "tabla", "manual"];
   var CAMPOS_N = ["g", "kcal", "carb", "prot", "grasa", "grasaSat", "sodio"];
   var DIAS_SEM = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   var MESES_C = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -1143,6 +1143,7 @@
     // Recordatorio de que los valores son aproximados (foto: estimación de la IA; tabla sin revisión clínica)
     var notas = [];
     if (conf.fuente === "foto") notas.push("Estimación aproximada por IA; revise las porciones.");
+    if (conf.fuente === "porciones") notas.push("Cálculo por porciones (Sistema de Intercambio de Alimentos ADA/INCAP); valores aproximados.");
     if (!alimRevisado && conf.filas.some(function (r) { return r.item && r.item.alimentoId; })) notas.push("Valores aproximados, pendientes de revisión clínica.");
     confNota.textContent = notas.join(" ");
     confNota.hidden = !notas.length;
@@ -1247,10 +1248,13 @@
   $("[data-comidas-buscar]").addEventListener("click", function () { abrirBusqueda(false); });
   $("[data-comidas-manual]").addEventListener("click", abrirManual);
 
-  /* Foto del plato: consentimiento aparte, imagen reducida en memoria (no se guarda), confirmación y respaldo a la tabla */
+  /* Foto del plato: la foto se ve solo en pantalla (no se guarda) y el paciente cuenta las porciones con su mano
+     (Sistema de Intercambio de Alimentos ADA/INCAP). Opcional: análisis con IA, con su propio consentimiento. */
   var dlgConsFoto = $("[data-consent-foto]"), dlgFoto = $("[data-dialogo-foto]"), inpFoto = $("[data-foto-plato]");
-  var fotoTiempo = $("[data-foto-tiempo]", dlgFoto), fotoNota = $("[data-foto-nota]", dlgFoto), fotoEstado = $("[data-foto-estado]", dlgFoto), fotoElegir = $("[data-foto-elegir]", dlgFoto);
-  var fotoCtl = null, fotoOcupada = false;
+  var fotoTiempo = $("[data-foto-tiempo]", dlgFoto), fotoNota = $("[data-foto-nota]", dlgFoto), fotoEstado = $("[data-foto-estado]", dlgFoto);
+  var fotoElegir = $("[data-foto-elegir]", dlgFoto), fotoPrev = $("[data-foto-prev]", dlgFoto), fotoIA = $("[data-foto-ia]", dlgFoto);
+  var porcLista = $("[data-porc-lista]", dlgFoto), porcTotal = $("[data-porc-total]", dlgFoto), porcError = $("[data-porc-error]", dlgFoto);
+  var fotoCtl = null, fotoOcupada = false, fotoArchivo = null, fotoURL = null, iaPendiente = false, porc = {};
   function dispositivoId() {
     var d = datos.nutri.dispositivo;
     if (typeof d === "string" && /^[a-z0-9]{8,40}$/.test(d)) return d;
@@ -1260,33 +1264,81 @@
     datos.nutri.dispositivo = s; guardar();
     return s;
   }
-  function fotoOcupar(si) {
-    fotoOcupada = si; fotoElegir.disabled = si; fotoTiempo.disabled = si; fotoNota.disabled = si;
-    fotoEstado.textContent = si ? "Analizando la foto…" : "";
+  function fotoOcupar(si, texto) {
+    fotoOcupada = si; fotoElegir.disabled = si; fotoIA.disabled = si; fotoTiempo.disabled = si; fotoNota.disabled = si;
+    fotoEstado.textContent = texto != null ? texto : (si ? "Analizando la foto…" : "");
   }
-  function fotoARespaldo(msg) {
-    fotoOcupar(false);
-    cerrarDialogo(dlgFoto);
-    abrirBusqueda(false);
-    buscarAviso.textContent = msg; buscarAviso.hidden = false;
+  function quitarFoto() {
+    if (fotoURL) { try { URL.revokeObjectURL(fotoURL); } catch (e) {} }
+    fotoURL = null; fotoArchivo = null; fotoPrev.removeAttribute("src"); fotoPrev.hidden = true;
   }
+  function pintarPorc() {
+    porcLista.innerHTML = Nutri.PORCIONES.map(function (g) {
+      var n = porc[g.id] || 0, txt = n ? (Math.floor(n) || "") + (n % 1 ? "½" : "") : "0";
+      return '<div class="porc-fila' + (n ? " is-activa" : "") + '"><div class="porc-fila__txt"><strong>' + esc(g.nombre) + '</strong><span>' + esc(g.mano) + " · " + g.kcal + ' kcal</span></div>' +
+        '<button type="button" class="porc-btn" data-porc-menos="' + g.id + '" aria-label="Menos ' + esc(g.nombre) + '"' + (n ? "" : " disabled") + '>−</button>' +
+        '<span class="porc-num" aria-live="polite">' + txt + '</span>' +
+        '<button type="button" class="porc-btn" data-porc-mas="' + g.id + '" aria-label="Más ' + esc(g.nombre) + '">+</button></div>';
+    }).join("");
+    var it = Nutri.porPorciones(porc), k = 0, c = 0, pr = 0, gr = 0;
+    it.forEach(function (x) { k += x.kcal; c += x.carb; pr += x.prot; gr += x.grasa; });
+    porcTotal.textContent = it.length ? "Total aproximado: " + miles(k) + " kcal · Carbohidratos " + Math.round(c) + " g · Proteína " + Math.round(pr) + " g · Grasa " + Math.round(gr) + " g" : "";
+  }
+  porcLista.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-porc-mas],[data-porc-menos]"); if (!b) return;
+    var id = b.getAttribute("data-porc-mas") || b.getAttribute("data-porc-menos");
+    var n = (porc[id] || 0) + (b.hasAttribute("data-porc-mas") ? 0.5 : -0.5);
+    porc[id] = Math.max(0, Math.min(20, n));
+    porcError.textContent = "";
+    pintarPorc();
+  });
   function abrirFoto() {
-    fotoOcupar(false); fotoNota.value = "";
+    fotoOcupar(false); fotoNota.value = ""; porc = {}; porcError.textContent = ""; iaPendiente = false;
+    quitarFoto(); pintarPorc();
     fotoTiempo.value = Nutri.tiempoPorHora(new Date());
     abrirDialogo(dlgFoto);
   }
-  $("[data-comidas-foto]").addEventListener("click", function () {
+  $("[data-comidas-foto]").addEventListener("click", abrirFoto);
+  fotoElegir.addEventListener("click", function () { if (!fotoOcupada) inpFoto.click(); });
+  inpFoto.addEventListener("change", function () {
+    var file = inpFoto.files && inpFoto.files[0];
+    inpFoto.value = "";
+    if (!file || fotoOcupada) return;
+    quitarFoto();
+    fotoArchivo = file;
+    try { fotoURL = URL.createObjectURL(file); fotoPrev.src = fotoURL; fotoPrev.hidden = false; } catch (e) {}
+    fotoElegir.textContent = "📷 Cambiar foto";
+  });
+  $("[data-porc-agregar]", dlgFoto).addEventListener("click", function () {
+    var items = Nutri.porPorciones(porc);
+    if (!items.length) { porcError.textContent = "Indique al menos una porción con los botones +."; return; }
+    var tiempo = fotoTiempo.value;
+    cerrarDialogo(dlgFoto);
+    abrirConfirmacion(items, "porciones");
+    confTiempo.value = tiempo;
+  });
+  dlgFoto.addEventListener("close", function () {
+    if (fotoCtl) { try { fotoCtl.abort(); } catch (e) {} }
+    fotoOcupar(false); quitarFoto(); fotoElegir.textContent = "📷 Tomar o elegir foto";
+  });
+  // IA opcional: consentimiento propio antes de enviar la imagen
+  fotoIA.addEventListener("click", function () {
+    if (fotoOcupada) return;
+    if (!fotoArchivo) { fotoEstado.textContent = "Primero tome o elija la foto."; return; }
     var c = datos.perfil.consentimientoFoto;
-    if (c && c.version === CONSENT_FOTO_VERSION) abrirFoto(); else abrirDialogo(dlgConsFoto);
+    if (c && c.version === CONSENT_FOTO_VERSION) analizarIA(fotoArchivo);
+    else { iaPendiente = true; abrirDialogo(dlgConsFoto); }
   });
   dlgConsFoto.addEventListener("click", function (e) {
     if (e.target.closest("[data-consent-foto-acepto]")) {
       datos.perfil.consentimientoFoto = { version: CONSENT_FOTO_VERSION, fecha: new Date().toISOString() };
       if (!guardar()) { delete datos.perfil.consentimientoFoto; return; }
       $("[data-retirar-foto]").hidden = false;
-      cerrarDialogo(dlgConsFoto); abrirFoto();
+      cerrarDialogo(dlgConsFoto);
+      if (iaPendiente && fotoArchivo && dlgFoto.hasAttribute("open")) analizarIA(fotoArchivo);
+      iaPendiente = false;
     } else if (e.target.closest("[data-consent-foto-no]")) {
-      cerrarDialogo(dlgConsFoto); abrirBusqueda(false);
+      iaPendiente = false; cerrarDialogo(dlgConsFoto);
     }
   });
   var ETIQ_OK = ["carne_roja", "visceras", "mariscos", "bebida_azucarada", "fritura", "alcohol"];
@@ -1298,14 +1350,9 @@
       etiquetas: Array.isArray(x.etiquetas) ? x.etiquetas.filter(function (e, i, a) { return ETIQ_OK.indexOf(e) >= 0 && a.indexOf(e) === i; }) : [],
       confianza: x.confianza === "alta" || x.confianza === "media" ? x.confianza : "baja" };
   }
-  fotoElegir.addEventListener("click", function () { if (!fotoOcupada) inpFoto.click(); });
-  dlgFoto.addEventListener("close", function () { if (fotoCtl) { try { fotoCtl.abort(); } catch (e) {} } fotoOcupar(false); });
-  inpFoto.addEventListener("change", function () {
-    var file = inpFoto.files && inpFoto.files[0];
-    inpFoto.value = "";
-    if (!file || fotoOcupada) return;
-    var MSG_ERR = "No se pudo analizar la foto; búsquela en la tabla.";
-    if (navigator.onLine === false) { fotoARespaldo(MSG_ERR); return; }
+  function analizarIA(file) {
+    var MSG_ERR = "No se pudo analizar con IA. Cuente las porciones con su mano y toque «Revisar y agregar».";
+    if (navigator.onLine === false) { fotoEstado.textContent = "Sin internet. " + MSG_ERR; return; }
     fotoOcupar(true);
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     fotoCtl = ctl;
@@ -1321,12 +1368,12 @@
       fin();
       if (!dlgFoto.hasAttribute("open")) return;
       if (!r.ok) {
-        fotoARespaldo(r.status === 429 && r.json && r.json.error === "limite_dia" ? "Llegó al límite de fotos de hoy; búsquela en la tabla." : MSG_ERR);
+        fotoOcupar(false, r.status === 429 && r.json && r.json.error === "limite_dia" ? "Llegó al límite de fotos con IA de hoy. Cuente las porciones con su mano." : MSG_ERR);
         return;
       }
       var items = r.json && Array.isArray(r.json.items) ? r.json.items.filter(function (x) { return x && typeof x === "object"; }).map(itemFoto) : [];
       if (!items.length) {
-        fotoARespaldo(r.json && typeof r.json.motivo === "string" && r.json.motivo ? r.json.motivo.slice(0, 200) : MSG_ERR);
+        fotoOcupar(false, r.json && typeof r.json.motivo === "string" && r.json.motivo ? r.json.motivo.slice(0, 200) : MSG_ERR);
         return;
       }
       var tiempo = fotoTiempo.value;
@@ -1335,9 +1382,9 @@
       confTiempo.value = tiempo;
     }).catch(function () {
       fin();
-      if (dlgFoto.hasAttribute("open")) fotoARespaldo(MSG_ERR);
+      if (dlgFoto.hasAttribute("open")) fotoOcupar(false, MSG_ERR);
     });
-  });
+  }
 
   /* ---------- Resumen para el médico ---------- */
   function textoPeriodo(dias) {

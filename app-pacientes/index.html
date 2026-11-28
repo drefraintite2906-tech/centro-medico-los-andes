@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="assets/sitio.css?v=1">
-  <link rel="stylesheet" href="assets/app.css?v=7">
+  <link rel="stylesheet" href="assets/app.css?v=8">
 </head>
 <body class="app-salud">
   <header class="app-bar">
@@ -472,7 +472,9 @@
     <dialog class="nutri-dialogo" data-dialogo-foto aria-labelledby="df-titulo">
       <button type="button" class="nutri-dialogo__cerrar" data-cerrar-dialogo aria-label="Cerrar">×</button>
       <h2 class="h3" id="df-titulo">Foto del plato</h2>
-      <p class="small muted">Tome la foto con el plato completo y buena luz. Podrá revisar y corregir el resultado antes de agregarlo.</p>
+      <p class="small muted">Tome la foto de su plato y cuente las porciones usando su mano como medida. La foto se ve solo aquí y no se guarda.</p>
+      <img class="porc-foto" data-foto-prev alt="Foto de su plato" hidden>
+      <button type="button" class="btn btn--outline btn--block" data-foto-elegir>📷 Tomar o elegir foto</button>
       <div class="field">
         <label for="df-tiempo">Tiempo de comida</label>
         <select id="df-tiempo" data-foto-tiempo>
@@ -483,13 +485,23 @@
           <option value="otro">Otro</option>
         </select>
       </div>
-      <div class="field">
-        <label for="df-nota">Nota (opcional)</label>
-        <input id="df-nota" type="text" maxlength="120" data-foto-nota autocomplete="off" placeholder="Ej.: el arroz es integral">
-      </div>
-      <p class="small" role="status" aria-live="polite" data-foto-estado></p>
+      <h3 class="h4">¿Cuántas porciones hay en su plato?</h3>
+      <p class="small muted">Puño = 1 taza · Palma = 85 g de carne · Pulgar = 1 cucharadita de grasa. Si la comida es frita, sume 1 o 2 pulgares.</p>
+      <div class="porc-lista" data-porc-lista></div>
+      <p class="porc-total" data-porc-total aria-live="polite"></p>
+      <p class="small muted">Cálculo según el Sistema de Intercambio de Alimentos (ADA / INCAP). Valores aproximados.</p>
+      <p class="form__error" role="alert" data-porc-error></p>
+      <details class="porc-ia" data-foto-ia-bloque>
+        <summary>Analizar la foto con inteligencia artificial (requiere internet)</summary>
+        <div class="field">
+          <label for="df-nota">Nota (opcional)</label>
+          <input id="df-nota" type="text" maxlength="120" data-foto-nota autocomplete="off" placeholder="Ej.: el arroz es integral">
+        </div>
+        <button type="button" class="btn btn--outline btn--block" data-foto-ia>Analizar con IA</button>
+        <p class="small" role="status" aria-live="polite" data-foto-estado></p>
+      </details>
       <div class="nutri-dialogo__acciones">
-        <button type="button" class="btn btn--primary btn--block" data-foto-elegir>Tomar o elegir foto</button>
+        <button type="button" class="btn btn--primary btn--block" data-porc-agregar>Revisar y agregar</button>
         <button type="button" class="btn btn--outline btn--block" data-cerrar-dialogo>Cancelar</button>
       </div>
     </dialog>
@@ -593,7 +605,7 @@
   </footer>
   <div class="solo-impresion" aria-hidden="true"><img data-imprimir-img alt=""></div>
   <script type="application/json" id="clinica-config">{"whatsapp": "50760568129", "whatsappVisible": "+507 6056-8129", "telefono": "237-9094", "prefijo": "+507", "nombre": "Centro Médico Los Andes", "logo": "assets/logo.jpg", "urlIA": "https://centromedicolosandes.netlify.app/api/analizar-plato"}</script>
-  <script src="assets/nutri.js?v=5" defer></script>
-  <script src="assets/app.js?v=10" defer></script>
+  <script src="assets/nutri.js?v=6" defer></script>
+  <script src="assets/app.js?v=11" defer></script>
 </body>
 </html>
