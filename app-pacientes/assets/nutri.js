@@ -402,9 +402,48 @@
     };
   }
 
+
+  /* Cálculo por porciones con la mano como medida.
+     Base: Sistema de Intercambio de Alimentos (Academy of Nutrition and Dietetics / ADA, "Choose Your Foods")
+     adaptado por INCAP para Centroamérica. Valores por UNA medida de mano; aproximados. */
+  var PORCIONES = [
+    { id: "almidon", nombre: "Arroz, pasta, plátano, yuca, papa o frijoles", mano: "1 puño (1 taza cocida)", unidad: "puño",
+      kcal: 200, carb: 38, prot: 8, grasa: 2, grasaSat: 0.5, sodio: 250, etiquetas: [] },
+    { id: "pan", nombre: "Pan, tortilla u hojaldra", mano: "1 unidad mediana", unidad: "unidad",
+      kcal: 80, carb: 15, prot: 3, grasa: 1, grasaSat: 0.3, sodio: 150, etiquetas: [] },
+    { id: "proteina", nombre: "Carne, pollo, pescado, huevo o queso", mano: "1 palma (85 g cocido)", unidad: "palma",
+      kcal: 225, carb: 0, prot: 21, grasa: 15, grasaSat: 5, sodio: 300, etiquetas: [] },
+    { id: "vegetales", nombre: "Vegetales y ensalada", mano: "1 puño (1 taza cocida)", unidad: "puño",
+      kcal: 50, carb: 10, prot: 4, grasa: 0, grasaSat: 0, sodio: 50, etiquetas: [] },
+    { id: "fruta", nombre: "Fruta", mano: "1 fruta mediana o 1 puño picada", unidad: "fruta",
+      kcal: 90, carb: 22, prot: 1, grasa: 0, grasaSat: 0, sodio: 0, etiquetas: [] },
+    { id: "lacteo", nombre: "Leche o yogur", mano: "1 vaso (1 taza)", unidad: "vaso",
+      kcal: 150, carb: 12, prot: 8, grasa: 8, grasaSat: 5, sodio: 120, etiquetas: [] },
+    { id: "grasa", nombre: "Aceite, mantequilla, mayonesa o fritura", mano: "punta del pulgar (1 cucharadita)", unidad: "pulgar",
+      kcal: 45, carb: 0, prot: 0, grasa: 5, grasaSat: 1.5, sodio: 20, etiquetas: [] },
+    { id: "bebida", nombre: "Soda, jugo o chicha con azúcar", mano: "1 vaso (240 ml)", unidad: "vaso",
+      kcal: 110, carb: 28, prot: 0, grasa: 0, grasaSat: 0, sodio: 15, etiquetas: ["bebida_azucarada"] },
+    { id: "postre", nombre: "Dulce o postre", mano: "1 porción pequeña", unidad: "porción",
+      kcal: 150, carb: 20, prot: 1, grasa: 7, grasaSat: 3, sodio: 60, etiquetas: [] }
+  ];
+  function porPorciones(conteo) {
+    var out = [];
+    conteo = conteo || {};
+    for (var i = 0; i < PORCIONES.length; i++) {
+      var g = PORCIONES[i], n = Number(conteo[g.id]);
+      if (!isFinite(n) || n <= 0) continue;
+      n = Math.min(20, Math.round(n * 2) / 2);
+      out.push({ nombre: g.nombre, porcion: g.mano, porcionBase: g.mano, mult: n, g: 0,
+        kcal: Math.round(g.kcal * n), carb: Math.round(g.carb * n * 10) / 10, prot: Math.round(g.prot * n * 10) / 10,
+        grasa: Math.round(g.grasa * n * 10) / 10, grasaSat: Math.round(g.grasaSat * n * 10) / 10, sodio: Math.round(g.sodio * n),
+        etiquetas: g.etiquetas.slice() });
+    }
+    return out;
+  }
   return { imc: imc, tmb: tmb, metaDiaria: metaDiaria, ACTIVIDAD: ACTIVIDAD, OBJETIVO: OBJETIVO,
     REGLAS_NUTRI: REGLAS_NUTRI, nuevoNutri: nuevoNutri, normalizarNutri: normalizarNutri,
     totalesDia: totalesDia, nivelAlerta: nivelAlerta, alertasPorMostrar: alertasPorMostrar,
     textoAlerta: textoAlerta, avisosCondicion: avisosCondicion, tiempoPorHora: tiempoPorHora,
-    statsPeriodo: statsPeriodo, sinAcentos: sinAcentos, buscar: buscar, escalar: escalar };
+    statsPeriodo: statsPeriodo, sinAcentos: sinAcentos, buscar: buscar, escalar: escalar,
+    PORCIONES: PORCIONES, porPorciones: porPorciones };
 });

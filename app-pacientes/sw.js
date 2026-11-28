@@ -6,7 +6,7 @@ var CACHE = "cmla-mi-salud-v1";
 var BASE = new URL(self.registration.scope).pathname; // p. ej. /centro-medico-los-andes/
 var PRECACHE = [
   "", "assets/alimentos.json",
-  "assets/sitio.css?v=1", "assets/app.css?v=7", "assets/nutri.js?v=5", "assets/app.js?v=10",
+  "assets/sitio.css?v=1", "assets/app.css?v=8", "assets/nutri.js?v=6", "assets/app.js?v=11",
   "assets/logo.jpg", "iconos/favicon.svg", "iconos/icono-180.png", "iconos/icono-192.png", "manifest.webmanifest"
 ];
 
