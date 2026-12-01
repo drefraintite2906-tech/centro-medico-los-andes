@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diciembre, mes del amor – CMLA</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 300; src: url("fonts/montserrat-latin-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 300; src: url("fonts/poppins-latin-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 500; src: url("fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+  :root { --azul: #0A4496; --azul-suave: #5B84C4; }
+  html, body { margin: 0; background: #fff; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff; color: var(--azul); }
+  canvas { position: absolute; inset: 0; }
+  .c { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; will-change: opacity, transform, filter; }
+  .mont { font-family: "Montserrat"; }
+  .pop { font-family: "Poppins"; }
+  .rule { position: absolute; left: 50%; height: 3px; background: var(--azul); transform: translateX(-50%); width: 0; border-radius: 2px; }
+  #glow { position: absolute; left: 50%; top: 960px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(10,68,150,.10) 0%, rgba(10,68,150,.04) 35%, rgba(255,255,255,0) 65%); opacity: 0; }
+  #logo { position: absolute; left: 50%; top: 640px; width: 860px; transform: translateX(-50%); mix-blend-mode: multiply; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="glow"></div>
+
+  <!-- Escena 1: pulso que se convierte en corazón -->
+  <svg id="pulse" width="1080" height="1920" style="position:absolute;inset:0">
+    <path id="pulsePath" fill="none" stroke="#0A4496" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+      d="M60 960 H300 L330 930 L360 1000 L395 880 L430 990 L455 960 H480 L540 1020 C 600 970 640 930 640 895 C 640 860 612 840 585 840 C 562 840 548 855 540 870 C 532 855 518 840 495 840 C 468 840 440 860 440 895 C 440 930 480 970 540 1020 L600 960 H1020"/>
+  </svg>
+  <div id="s1a" class="c mont" style="top:1110px;font-weight:300;font-size:118px;letter-spacing:.18em">DICIEMBRE</div>
+  <div id="s1b" class="c pop"  style="top:1270px;font-weight:400;font-size:52px">comienza el mes del amor</div>
+
+  <!-- Escena 2 -->
+  <div id="s2a" class="c pop"  style="top:820px;font-weight:300;font-size:64px;line-height:1.35">En este mes tan especial,<br>te deseamos</div>
+
+  <!-- Escenas 3–5: PAZ · AMOR · SALUD -->
+  <div id="w1" class="c mont" style="top:780px;font-weight:700;font-size:230px">PAZ</div>
+  <div id="w1s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">en tu corazón</div>
+  <div id="w2" class="c mont" style="top:780px;font-weight:700;font-size:230px">AMOR</div>
+  <div id="w2s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">en tu familia</div>
+  <div id="w3" class="c mont" style="top:780px;font-weight:700;font-size:230px">SALUD</div>
+  <div id="w3s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">en cada día de tu vida</div>
+  <div id="rule" class="rule" style="top:1050px"></div>
+
+  <!-- Escena 6: lema -->
+  <div id="s6a" class="c mont" style="top:780px;font-weight:600;font-size:84px;line-height:1.3">Brillamos para que<br>tu salud sea luz</div>
+  <div id="s6b" class="c pop"  style="top:1060px;font-weight:300;font-size:50px">este diciembre y siempre</div>
+
+  <!-- Escena 7: cierre con logo original -->
+  <img id="logo" src="logo-cma.jpg" alt="Centro Médico Los Andes">
+  <div id="s7a" class="c mont" style="top:1150px;font-weight:600;font-size:66px">¡Feliz mes del amor!</div>
+  <div id="s7b" class="c pop"  style="top:1260px;font-weight:400;font-size:40px;line-height:1.45">Desde 2003, cuidando de ti<br>con calidad y amor</div>
+  <div id="s7c" class="c pop"  style="top:1560px;font-weight:500;font-size:32px;letter-spacing:.12em;color:#5B84C4">SAN MIGUELITO · PANAMÁ</div>
+</div>
+
+<script>
+const DURACION = 42;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+// progreso de entrada (0→1) y salida (1→0) de un elemento en [a,b] con transiciones de d segundos
+function vida(t, a, b, din = .9, dout = .7) { return Math.min(out((t - a) / din), 1 - ease((t - (b - dout)) / dout)); }
+
+function texto(id, t, a, b, { dy = 40, blur = 10, track = 0, base = 0 } = {}) {
+  const el = $(id), v = vida(t, a, b);
+  const entrando = t < (a + b) / 2;
+  el.style.opacity = v;
+  el.style.transform = `translateY(${(entrando ? 1 : -.5) * (1 - v) * dy}px)`;
+  el.style.filter = `blur(${(1 - v) * blur}px)`;
+  if (track) el.style.letterSpacing = (base + (1 - v) * track) + "em";
+}
+
+// Partículas de luz (deterministas): caen lento, como nieve suave
+const P = Array.from({ length: 46 }, (_, i) => {
+  const r = (n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+  return { x: r(1) * 1080, y: r(2) * 1920, rad: 2 + r(3) * 6, v: 18 + r(4) * 30, sw: 10 + r(5) * 26, ph: r(6) * 6.28, a: .05 + r(7) * .12 };
+});
+const ctx = $("bg").getContext("2d");
+function fondo(t) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  const k = Math.min(out(t / 2), 1 - ease((t - (DURACION - 1.2)) / 1.2));
+  for (const p of P) {
+    const y = (p.y + p.v * t) % 1960 - 20;
+    const x = p.x + Math.sin(t * .5 + p.ph) * p.sw;
+    ctx.beginPath(); ctx.arc(x, y, p.rad, 0, 6.2832);
+    ctx.fillStyle = `rgba(10,68,150,${p.a * k})`; ctx.fill();
+  }
+}
+
+const path = $("pulsePath"); const LEN = path.getTotalLength();
+path.style.strokeDasharray = LEN;
+
+function render(t) {
+  fondo(t);
+  // Escena 1 (0–6 s): el pulso dibuja un corazón
+  const dibujo = ease((t - .4) / 2.8);
+  path.style.strokeDashoffset = LEN * (1 - dibujo);
+  const ps = 1 - ease((t - 5.2) / .8);
+  $("pulse").style.opacity = ps;
+  $("pulse").style.transform = `translateY(${-(t > 3 ? ease((t - 3) / 1.4) : 0) * 120}px)`;
+  texto("s1a", t, 2.9, 6, { track: .25, base: .18, dy: 30 });
+  texto("s1b", t, 3.6, 6, { dy: 30 });
+  // Escena 2 (6–11.5 s)
+  texto("s2a", t, 6.3, 11.5);
+  // Escenas 3–5: palabras clave
+  const W = [["w1", 11.5, 16.5], ["w2", 16.5, 21.5], ["w3", 21.5, 26.5]];
+  let regla = 0;
+  for (const [id, a, b] of W) {
+    texto(id, t, a + .1, b, { track: .35, base: .04, dy: 0, blur: 14 });
+    texto(id + "s", t, a + .7, b - .1, { dy: 24 });
+    regla = Math.max(regla, vida(t, a + .5, b - .15, 1, .5));
+  }
+  $("rule").style.width = (regla * 160) + "px";
+  // Escena 6 (26.5–32.5 s): lema con luz
+  texto("s6a", t, 26.8, 32.5);
+  texto("s6b", t, 27.6, 32.4, { dy: 24 });
+  const g = vida(t, 26.5, 33, 2, 1.2);
+  $("glow").style.opacity = g;
+  $("glow").style.transform = `scale(${.6 + .4 * out((t - 26.5) / 4)})`;
+  // Escena 7 (32.5–42 s): cierre con logo original
+  const lv = vida(t, 33, DURACION + 5, 1.6);
+  const lfin = 1 - ease((t - (DURACION - .9)) / .9);
+  $("logo").style.opacity = lv * lfin;
+  $("logo").style.transform = `translateX(-50%) scale(${1.04 - .04 * out((t - 33) / 6)})`;
+  $("logo").style.filter = `blur(${(1 - lv) * 8}px)`;
+  for (const [id, a] of [["s7a", 34.4], ["s7b", 35.2], ["s7c", 36]]) {
+    texto(id, t, a, DURACION + 5, { dy: 24 });
+    $(id).style.opacity = parseFloat($(id).style.opacity) * lfin;
+  }
+}
+window.DURACION = DURACION;
+window.render = render;
+// Vista previa en el navegador (sin ?grabar)
+if (!location.search.includes("grabar")) {
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
