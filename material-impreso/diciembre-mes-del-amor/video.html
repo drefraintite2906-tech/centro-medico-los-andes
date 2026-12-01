@@ -27,6 +27,19 @@
 <div id="stage">
   <canvas id="bg" width="1080" height="1920"></canvas>
   <div id="glow"></div>
+  <!-- Adornos navideños (se generan con JavaScript): guirnalda de luces, esferas colgantes, ramas de pino e íconos por escena -->
+  <svg id="deco" width="1080" height="1920" style="position:absolute;inset:0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gAzul" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#6E9BE0"/><stop offset=".45" stop-color="#0A4496"/><stop offset="1" stop-color="#062A5E"/></radialGradient>
+      <radialGradient id="gOro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".45" stop-color="#D4A93F"/><stop offset="1" stop-color="#8C6A1C"/></radialGradient>
+      <radialGradient id="gRojo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F28B8B"/><stop offset=".45" stop-color="#C0262D"/><stop offset="1" stop-color="#7A1218"/></radialGradient>
+      <radialGradient id="gLuz"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="garland"></g>
+    <g id="hang"></g>
+    <g id="pines"></g>
+    <g id="icons"></g>
+  </svg>
 
   <!-- Escena 1: pulso que se convierte en corazón -->
   <svg id="pulse" width="1080" height="1920" style="position:absolute;inset:0">
@@ -94,11 +107,136 @@ function fondo(t) {
   }
 }
 
+// ---------- Adornos navideños ----------
+const NS = "http://www.w3.org/2000/svg";
+const ORO = "#D4A93F", ROJO = "#C0262D", PINO = "#1E5B45", PINO2 = "#2F7A5C";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function estrella(cx, cy, R, r = R * .45, n = 5) {
+  let d = ""; for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r : R; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+}
+function copo(g, cx, cy, R, color, w = 3) {
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), at = (k) => [cx + c * R * k, cy + s * R * k];
+    const [x1, y1] = at(1); el("line", { x1: cx, y1: cy, x2: x1, y2: y1, stroke: color, "stroke-width": w, "stroke-linecap": "round" }, g);
+    for (const k of [.45, .72]) {
+      const [bx, by] = at(k), b = R * (k < .5 ? .26 : .18);
+      for (const sg of [-1, 1]) { const a2 = a + sg * .75; el("line", { x1: bx, y1: by, x2: bx + Math.cos(a2) * b, y2: by + Math.sin(a2) * b, stroke: color, "stroke-width": w, "stroke-linecap": "round" }, g); }
+    }
+  }
+}
+function esfera(g, x, y, r, grad) {
+  el("rect", { x: x - r * .28, y: y - r - r * .3, width: r * .56, height: r * .34, rx: 3, fill: ORO }, g);
+  el("circle", { cx: x, cy: y - r - r * .36, r: r * .14, fill: "none", stroke: ORO, "stroke-width": 3 }, g);
+  el("circle", { cx: x, cy: y, r, fill: `url(#${grad})` }, g);
+  el("path", { d: `M${x - r * .95} ${y - r * .1} Q ${x} ${y + r * .35} ${x + r * .95} ${y - r * .1}`, fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": r * .09 }, g);
+  el("ellipse", { cx: x - r * .35, cy: y - r * .4, rx: r * .18, ry: r * .1, fill: "rgba(255,255,255,.7)", transform: `rotate(-35 ${x - r * .35} ${y - r * .4})` }, g);
+}
+// Guirnalda de luces en la parte superior
+const BULBS = [];
+(function () {
+  const g = $("garland"), pts = [[-20, 40], [270, 40], [540, 40], [810, 40], [1100, 40]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], mx = (x1 + x2) / 2, my = 150;
+    el("path", { d: `M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, fill: "none", stroke: PINO, "stroke-width": 3 }, g);
+    for (let k = 1; k < 6; k++) {
+      const u = k / 6, x = (1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, y = (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2;
+      const col = [ORO, "#0A4496", ROJO, "#5B84C4"][(i * 5 + k) % 4];
+      const halo = el("circle", { cx: x, cy: y + 14, r: 26, fill: "url(#gLuz)" }, g);
+      el("rect", { x: x - 5, y: y - 2, width: 10, height: 8, rx: 2, fill: "#3A4A40" }, g);
+      const b = el("ellipse", { cx: x, cy: y + 15, rx: 8, ry: 12, fill: col }, g);
+      BULBS.push({ halo, b, ph: (i * 5 + k) * 1.7 });
+    }
+  }
+})();
+// Esferas, estrellas y copos colgantes (se mecen)
+const HANG = [
+  { x: 120, len: 300, tipo: "esfera", grad: "gRojo", r: 40 },
+  { x: 240, len: 470, tipo: "estrella" },
+  { x: 380, len: 230, tipo: "esfera", grad: "gOro", r: 30 },
+  { x: 700, len: 250, tipo: "copo" },
+  { x: 840, len: 430, tipo: "esfera", grad: "gAzul", r: 46 },
+  { x: 965, len: 290, tipo: "esfera", grad: "gOro", r: 34 },
+].map((h, i) => {
+  const g = el("g", {}, $("hang"));
+  el("line", { x1: h.x, y1: 0, x2: h.x, y2: h.len - (h.r || 40) * 1.3, stroke: "#B8963A", "stroke-width": 2 }, g);
+  if (h.tipo === "esfera") esfera(g, h.x, h.len, h.r, h.grad);
+  else if (h.tipo === "estrella") el("path", { d: estrella(h.x, h.len, 44), fill: "url(#gOro)", stroke: "#B8963A", "stroke-width": 2 }, g);
+  else copo(g, h.x, h.len, 40, "#5B84C4", 4);
+  return { ...h, g, ph: i * 1.3 };
+});
+// Ramas de pino con bayas y esferas en las esquinas inferiores
+(function () {
+  const g = $("pines");
+  function rama(x0, y0, x1, y1, cx, cy, largo, dens = 9) {
+    el("path", { d: `M${x0} ${y0} Q ${cx} ${cy} ${x1} ${y1}`, fill: "none", stroke: "#5A3E2B", "stroke-width": 6 }, g);
+    const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / dens);
+    for (let i = 1; i <= n; i++) {
+      const u = i / n, x = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+      const dx = 2 * (1 - u) * (cx - x0) + 2 * u * (x1 - cx), dy = 2 * (1 - u) * (cy - y0) + 2 * u * (y1 - cy), a = Math.atan2(dy, dx);
+      const lg = largo * (1 - .45 * u);
+      for (const sg of [-1, 1]) {
+        const b = a + sg * .95;
+        el("line", { x1: x, y1: y, x2: x + Math.cos(b) * lg, y2: y + Math.sin(b) * lg, stroke: i % 2 ? PINO : PINO2, "stroke-width": 4, "stroke-linecap": "round" }, g);
+      }
+    }
+  }
+  rama(-40, 1960, 430, 1790, 160, 1780, 46); rama(-40, 1840, 300, 1700, 120, 1700, 36); rama(60, 1960, 260, 1880, 160, 1890, 30);
+  rama(1120, 1960, 650, 1790, 920, 1780, 46); rama(1120, 1840, 780, 1700, 960, 1700, 36); rama(1020, 1960, 820, 1880, 920, 1890, 30);
+  for (const [x, y] of [[210, 1800], [232, 1814], [204, 1826], [870, 1800], [848, 1814], [876, 1826]]) el("circle", { cx: x, cy: y, r: 11, fill: ROJO }, g);
+  esfera(g, 120, 1872, 34, "gAzul"); esfera(g, 960, 1872, 34, "gOro");
+  el("path", { d: estrella(330, 1760, 26), fill: "url(#gOro)" }, g); el("path", { d: estrella(750, 1760, 26), fill: "url(#gOro)" }, g);
+})();
+// Íconos navideños por escena (sobre el texto)
+const ICON = {};
+(function () {
+  const g = $("icons");
+  const mk = (id) => (ICON[id] = el("g", { opacity: 0 }, g));
+  // Escena 1: destellos alrededor del corazón
+  const s1 = mk("s1"); for (const [x, y, r] of [[700, 820, 16], [380, 790, 12], [760, 930, 10], [330, 1060, 9]]) el("path", { d: estrella(x, y, r, r * .3, 4), fill: ORO }, s1);
+  // Escena 2: copo de nieve
+  copo(mk("s2"), 540, 660, 70, "#0A4496", 5);
+  // PAZ: estrella de Belén con estela
+  const s3 = mk("w1"); el("path", { d: estrella(540, 640, 70, 26, 4), fill: "url(#gOro)" }, s3); el("path", { d: estrella(540, 640, 40, 12, 4), fill: "#FFF6D8", transform: "rotate(45 540 640)" }, s3);
+  // AMOR: esfera con corazón
+  const s4 = mk("w2"); esfera(s4, 540, 650, 62, "gRojo");
+  el("path", { d: "M540 678 C 500 650 505 620 525 618 C 534 617 540 625 540 632 C 540 625 546 617 555 618 C 575 620 580 650 540 678Z", fill: "#fff", opacity: .9 }, s4);
+  // SALUD: arbolito minimalista
+  const s5 = mk("w3");
+  el("path", { d: "M540 560 L470 650 H500 L450 715 H630 L580 650 H610 Z", fill: PINO }, s5);
+  el("rect", { x: 528, y: 715, width: 24, height: 24, fill: "#5A3E2B" }, s5);
+  el("path", { d: estrella(540, 555, 22), fill: ORO }, s5);
+  for (const [x, y, c] of [[515, 640, ROJO], [565, 670, ORO], [500, 700, "#5B84C4"], [580, 705, ROJO], [545, 610, "#5B84C4"]]) el("circle", { cx: x, cy: y, r: 8, fill: c }, s5);
+  // Lema: estrella radiante
+  const s6 = mk("s6"); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el("line", { x1: 540 + Math.cos(a) * 58, y1: 620 + Math.sin(a) * 58, x2: 540 + Math.cos(a) * (i % 2 ? 80 : 98), y2: 620 + Math.sin(a) * (i % 2 ? 80 : 98), stroke: ORO, "stroke-width": 4, "stroke-linecap": "round" }, s6); }
+  el("path", { d: estrella(540, 620, 46), fill: "url(#gOro)" }, s6);
+})();
+function adornos(t) {
+  const entra = out((t - .2) / 1.6), sale = 1 - ease((t - (DURACION - 1)) / 1);
+  $("deco").style.opacity = sale;
+  $("garland").style.transform = `translateY(${-(1 - entra) * 180}px)`;
+  for (const b of BULBS) { const k = .55 + .45 * Math.sin(t * 2.4 + b.ph); b.halo.setAttribute("opacity", k); b.b.setAttribute("opacity", .75 + .25 * k); }
+  for (const h of HANG) {
+    const caida = out((t - .3 - h.ph * .15) / 1.8);
+    const ang = Math.sin(t * 1.3 + h.ph) * 4 + (1 - caida) * 10;
+    h.g.setAttribute("transform", `translate(0 ${-(1 - caida) * (h.len + 80)}) rotate(${ang.toFixed(2)} ${h.x} 0)`);
+  }
+  $("pines").style.transform = `translateY(${(1 - out((t - .6) / 1.8)) * 320}px)`;
+  const esc = { s1: vida(t, 2.6, 6), s2: vida(t, 6.3, 11.5), w1: vida(t, 11.6, 16.5), w2: vida(t, 16.6, 21.5), w3: vida(t, 21.6, 26.5), s6: vida(t, 26.8, 32.5) };
+  for (const id in esc) {
+    const v = esc[id], gi = ICON[id];
+    gi.setAttribute("opacity", v);
+    const cy = id === "s1" ? 940 : id === "s6" ? 620 : 650, sc = .7 + .3 * v, rot = id === "s2" ? t * 12 : Math.sin(t * 1.6) * 3;
+    gi.setAttribute("transform", `translate(540 ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(3)}) translate(-540 ${-cy})`);
+  }
+}
+
 const path = $("pulsePath"); const LEN = path.getTotalLength();
 path.style.strokeDasharray = LEN;
 
 function render(t) {
   fondo(t);
+  adornos(t);
   // Escena 1 (0–6 s): el pulso dibuja un corazón
   const dibujo = ease((t - .4) / 2.8);
   path.style.strokeDashoffset = LEN * (1 - dibujo);

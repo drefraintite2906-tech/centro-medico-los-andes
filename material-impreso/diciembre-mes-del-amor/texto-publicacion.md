@@ -1,6 +1,7 @@
 # Diciembre, mes del amor – texto para redes
 
-**Video:** `cmla-diciembre-mes-del-amor-reel.mp4` (vertical 9:16, 1080×1920, 42 s, música instrumental original sin derechos de terceros).
+**Video:** `cmla-diciembre-mes-del-amor-reel.mp4` (vertical 9:16, 1080×1920, 42 s). Música: arreglo instrumental original de «Noche de paz» (Gruber, 1818, dominio público) con celesta, campanitas de trineo y cuerdas, creado con `herramientas/componer-villancico.py`.
+**Adornos:** guirnalda de luces que titilan, esferas y estrellas colgantes que se mecen, ramas de pino con bayas en las esquinas y un adorno por escena (copo de nieve, estrella de Belén, esfera con corazón, arbolito, estrella radiante).
 **Fuente editable:** `video.html` (abrir en el navegador para ver la vista previa; cambiar textos y volver a grabar).
 
 ## Texto sugerido (Instagram / Facebook / TikTok)
