@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Día Mundial del Sida – CMLA</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 300; src: url("fonts/montserrat-latin-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 300; src: url("fonts/poppins-latin-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 500; src: url("fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+  :root { --azul: #0A4496; --azul-suave: #5B84C4; }
+  html, body { margin: 0; background: #fff; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff; color: var(--azul); }
+  canvas { position: absolute; inset: 0; }
+  .c { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; will-change: opacity, transform, filter; }
+  .mont { font-family: "Montserrat"; }
+  .pop { font-family: "Poppins"; }
+  .rule { position: absolute; left: 50%; height: 3px; background: var(--azul); transform: translateX(-50%); width: 0; border-radius: 2px; }
+  #glow { position: absolute; left: 50%; top: 960px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(192,38,45,.10) 0%, rgba(192,38,45,.04) 35%, rgba(255,255,255,0) 65%); opacity: 0; }
+  #logo { position: absolute; left: 50%; top: 640px; width: 860px; transform: translateX(-50%); mix-blend-mode: multiply; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="glow"></div>
+  <!-- Adornos navideños (se generan con JavaScript): guirnalda de luces, esferas colgantes, ramas de pino e íconos por escena -->
+  <svg id="deco" width="1080" height="1920" style="position:absolute;inset:0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gAzul" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#6E9BE0"/><stop offset=".45" stop-color="#0A4496"/><stop offset="1" stop-color="#062A5E"/></radialGradient>
+      <radialGradient id="gOro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".45" stop-color="#D4A93F"/><stop offset="1" stop-color="#8C6A1C"/></radialGradient>
+      <radialGradient id="gRojo" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F28B8B"/><stop offset=".45" stop-color="#C0262D"/><stop offset="1" stop-color="#7A1218"/></radialGradient>
+      <radialGradient id="gLuz"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="garland"></g>
+    <g id="hang"></g>
+    <g id="pines"></g>
+    <g id="icons"></g>
+  </svg>
+
+  <!-- Escena 1: el pulso dibuja el lazo rojo -->
+  <svg id="pulse" width="1080" height="1920" style="position:absolute;inset:0">
+    <path id="p1" fill="none" stroke="#0A4496" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+      d="M60 1112 H250 L280 1082 L310 1152 L345 1032 L380 1142 L405 1112 H468"/>
+    <path id="p2" fill="none" stroke="#C0262D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"
+      d="M468 1112 L540 960 C 604 880 604 800 540 800 C 476 800 476 880 540 960 L612 1112"/>
+    <path id="p3" fill="none" stroke="#0A4496" stroke-width="7" stroke-linecap="round" d="M612 1112 H1020"/>
+  </svg>
+  <div id="s1a" class="c mont" style="top:1230px;font-weight:300;font-size:80px;letter-spacing:.1em">1 DE DICIEMBRE</div>
+  <div id="s1b" class="c pop"  style="top:1360px;font-weight:500;font-size:56px;color:#C0262D">Día Mundial del Sida</div>
+
+  <!-- Escena 2 -->
+  <div id="s2a" class="c pop"  style="top:820px;font-weight:300;font-size:64px;line-height:1.35">Hoy nos unimos<br>en la lucha contra el VIH</div>
+
+  <!-- Escenas 3–5: PREVENIR · DETECTAR · TRATAR -->
+  <div id="w1" class="c mont" style="top:825px;font-weight:700;font-size:150px">PREVENIR</div>
+  <div id="w1s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">infórmate y protégete</div>
+  <div id="w2" class="c mont" style="top:825px;font-weight:700;font-size:150px">DETECTAR</div>
+  <div id="w2s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">hacerte la prueba es cuidarte</div>
+  <div id="w3" class="c mont" style="top:825px;font-weight:700;font-size:150px">TRATAR</div>
+  <div id="w3s" class="c pop" style="top:1080px;font-weight:300;font-size:56px">con tratamiento, se vive plenamente</div>
+  <div id="rule" class="rule" style="top:1050px"></div>
+
+  <!-- Escena 6: mensaje clave -->
+  <div id="s6a" class="c mont" style="top:780px;font-weight:600;font-size:84px;line-height:1.3">Indetectable<br><span style="color:#C0262D">=</span> Intransmisible</div>
+  <div id="s6b" class="c pop"  style="top:1060px;font-weight:400;font-size:50px">Sin estigma. Sin discriminación.</div>
+
+  <!-- Escena 7: cierre con logo original -->
+  <img id="logo" src="logo-cma.jpg" alt="Centro Médico Los Andes">
+  <div id="s7a" class="c mont" style="top:1150px;font-weight:600;font-size:66px">Juntos contra el VIH</div>
+  <div id="s7b" class="c pop"  style="top:1260px;font-weight:400;font-size:35px;line-height:1.5"><span style="color:#C0262D;font-weight:500">1 de diciembre · Día Mundial del Sida</span><br>Desde 2003, cuidando de ti con calidad y amor</div>
+  <div id="s7c" class="c pop"  style="top:1560px;font-weight:500;font-size:32px;letter-spacing:.12em;color:#5B84C4">SAN MIGUELITO · PANAMÁ</div>
+</div>
+
+<script>
+const DURACION = 42;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - clamp(x), 3);
+// progreso de entrada (0→1) y salida (1→0) de un elemento en [a,b] con transiciones de d segundos
+function vida(t, a, b, din = .9, dout = .7) { return Math.min(out((t - a) / din), 1 - ease((t - (b - dout)) / dout)); }
+
+function texto(id, t, a, b, { dy = 40, blur = 10, track = 0, base = 0 } = {}) {
+  const el = $(id), v = vida(t, a, b);
+  const entrando = t < (a + b) / 2;
+  el.style.opacity = v;
+  el.style.transform = `translateY(${(entrando ? 1 : -.5) * (1 - v) * dy}px)`;
+  el.style.filter = `blur(${(1 - v) * blur}px)`;
+  if (track) el.style.letterSpacing = (base + (1 - v) * track) + "em";
+}
+
+// Partículas de luz (deterministas): caen lento, como nieve suave
+const P = Array.from({ length: 46 }, (_, i) => {
+  const r = (n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+  return { x: r(1) * 1080, y: r(2) * 1920, rad: 2 + r(3) * 6, v: 18 + r(4) * 30, sw: 10 + r(5) * 26, ph: r(6) * 6.28, a: .05 + r(7) * .12 };
+});
+const ctx = $("bg").getContext("2d");
+function fondo(t) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  const k = Math.min(out(t / 2), 1 - ease((t - (DURACION - 1.2)) / 1.2));
+  for (const p of P) {
+    const y = (p.y + p.v * t) % 1960 - 20;
+    const x = p.x + Math.sin(t * .5 + p.ph) * p.sw;
+    ctx.beginPath(); ctx.arc(x, y, p.rad, 0, 6.2832);
+    ctx.fillStyle = `rgba(10,68,150,${p.a * k})`; ctx.fill();
+  }
+}
+
+// ---------- Adornos navideños ----------
+const NS = "http://www.w3.org/2000/svg";
+const ORO = "#D4A93F", ROJO = "#C0262D", PINO = "#1E5B45", PINO2 = "#2F7A5C";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function estrella(cx, cy, R, r = R * .45, n = 5) {
+  let d = ""; for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r : R; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+}
+function copo(g, cx, cy, R, color, w = 3) {
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), at = (k) => [cx + c * R * k, cy + s * R * k];
+    const [x1, y1] = at(1); el("line", { x1: cx, y1: cy, x2: x1, y2: y1, stroke: color, "stroke-width": w, "stroke-linecap": "round" }, g);
+    for (const k of [.45, .72]) {
+      const [bx, by] = at(k), b = R * (k < .5 ? .26 : .18);
+      for (const sg of [-1, 1]) { const a2 = a + sg * .75; el("line", { x1: bx, y1: by, x2: bx + Math.cos(a2) * b, y2: by + Math.sin(a2) * b, stroke: color, "stroke-width": w, "stroke-linecap": "round" }, g); }
+    }
+  }
+}
+function esfera(g, x, y, r, grad) {
+  el("rect", { x: x - r * .28, y: y - r - r * .3, width: r * .56, height: r * .34, rx: 3, fill: ORO }, g);
+  el("circle", { cx: x, cy: y - r - r * .36, r: r * .14, fill: "none", stroke: ORO, "stroke-width": 3 }, g);
+  el("circle", { cx: x, cy: y, r, fill: `url(#${grad})` }, g);
+  el("path", { d: `M${x - r * .95} ${y - r * .1} Q ${x} ${y + r * .35} ${x + r * .95} ${y - r * .1}`, fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": r * .09 }, g);
+  el("ellipse", { cx: x - r * .35, cy: y - r * .4, rx: r * .18, ry: r * .1, fill: "rgba(255,255,255,.7)", transform: `rotate(-35 ${x - r * .35} ${y - r * .4})` }, g);
+}
+// Guirnalda de luces en la parte superior
+const BULBS = [];
+(function () {
+  const g = $("garland"), pts = [[-20, 40], [270, 40], [540, 40], [810, 40], [1100, 40]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], mx = (x1 + x2) / 2, my = 150;
+    el("path", { d: `M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, fill: "none", stroke: PINO, "stroke-width": 3 }, g);
+    for (let k = 1; k < 6; k++) {
+      const u = k / 6, x = (1 - u) ** 2 * x1 + 2 * (1 - u) * u * mx + u * u * x2, y = (1 - u) ** 2 * y1 + 2 * (1 - u) * u * my + u * u * y2;
+      const col = [ORO, "#0A4496", ROJO, "#5B84C4"][(i * 5 + k) % 4];
+      const halo = el("circle", { cx: x, cy: y + 14, r: 26, fill: "url(#gLuz)" }, g);
+      el("rect", { x: x - 5, y: y - 2, width: 10, height: 8, rx: 2, fill: "#3A4A40" }, g);
+      const b = el("ellipse", { cx: x, cy: y + 15, rx: 8, ry: 12, fill: col }, g);
+      BULBS.push({ halo, b, ph: (i * 5 + k) * 1.7 });
+    }
+  }
+})();
+// Lazo rojo (símbolo de la respuesta al VIH)
+function lazo(g, cx, cy, s, w = s * .2, color = ROJO) {
+  el("path", { d: `M${cx - .45 * s} ${cy + .95 * s} L${cx} ${cy} C ${cx + .4 * s} ${cy - .5 * s} ${cx + .4 * s} ${cy - s} ${cx} ${cy - s} C ${cx - .4 * s} ${cy - s} ${cx - .4 * s} ${cy - .5 * s} ${cx} ${cy} L${cx + .45 * s} ${cy + .95 * s}`,
+    fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+}
+// Lazos, copos, estrellas y esferas colgantes (se mecen)
+const HANG = [
+  { x: 120, len: 300, tipo: "lazo" },
+  { x: 250, len: 450, tipo: "estrella" },
+  { x: 390, len: 230, tipo: "copo" },
+  { x: 700, len: 260, tipo: "esfera", grad: "gAzul", r: 34 },
+  { x: 840, len: 430, tipo: "lazo" },
+  { x: 965, len: 280, tipo: "copo" },
+].map((h, i) => {
+  const g = el("g", {}, $("hang"));
+  const top = h.tipo === "lazo" ? h.len - 52 : h.tipo === "esfera" ? h.len - h.r * 1.5 : h.len - 42;
+  el("line", { x1: h.x, y1: 0, x2: h.x, y2: top, stroke: "#B8963A", "stroke-width": 2 }, g);
+  if (h.tipo === "lazo") lazo(g, h.x, h.len, 50, 11);
+  else if (h.tipo === "esfera") esfera(g, h.x, h.len, h.r, h.grad);
+  else if (h.tipo === "estrella") el("path", { d: estrella(h.x, h.len, 40), fill: "url(#gOro)", stroke: "#B8963A", "stroke-width": 2 }, g);
+  else copo(g, h.x, h.len, 38, "#5B84C4", 4);
+  return { ...h, g, ph: i * 1.3 };
+});
+// Ramas de pino con bayas y esferas en las esquinas inferiores
+(function () {
+  const g = $("pines");
+  function rama(x0, y0, x1, y1, cx, cy, largo, dens = 9) {
+    el("path", { d: `M${x0} ${y0} Q ${cx} ${cy} ${x1} ${y1}`, fill: "none", stroke: "#5A3E2B", "stroke-width": 6 }, g);
+    const n = Math.round(Math.hypot(x1 - x0, y1 - y0) / dens);
+    for (let i = 1; i <= n; i++) {
+      const u = i / n, x = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+      const dx = 2 * (1 - u) * (cx - x0) + 2 * u * (x1 - cx), dy = 2 * (1 - u) * (cy - y0) + 2 * u * (y1 - cy), a = Math.atan2(dy, dx);
+      const lg = largo * (1 - .45 * u);
+      for (const sg of [-1, 1]) {
+        const b = a + sg * .95;
+        el("line", { x1: x, y1: y, x2: x + Math.cos(b) * lg, y2: y + Math.sin(b) * lg, stroke: i % 2 ? PINO : PINO2, "stroke-width": 4, "stroke-linecap": "round" }, g);
+      }
+    }
+  }
+  rama(-40, 1960, 430, 1790, 160, 1780, 46); rama(-40, 1840, 300, 1700, 120, 1700, 36); rama(60, 1960, 260, 1880, 160, 1890, 30);
+  rama(1120, 1960, 650, 1790, 920, 1780, 46); rama(1120, 1840, 780, 1700, 960, 1700, 36); rama(1020, 1960, 820, 1880, 920, 1890, 30);
+  for (const [x, y] of [[210, 1800], [232, 1814], [204, 1826], [870, 1800], [848, 1814], [876, 1826]]) el("circle", { cx: x, cy: y, r: 11, fill: ROJO }, g);
+  esfera(g, 120, 1872, 34, "gAzul"); esfera(g, 960, 1872, 34, "gOro");
+  el("path", { d: estrella(330, 1760, 26), fill: "url(#gOro)" }, g); el("path", { d: estrella(750, 1760, 26), fill: "url(#gOro)" }, g);
+})();
+// Íconos navideños por escena (sobre el texto)
+const ICON = {};
+(function () {
+  const g = $("icons");
+  const mk = (id) => (ICON[id] = el("g", { opacity: 0 }, g));
+  // Escena 1: destellos alrededor del corazón
+  const s1 = mk("s1"); for (const [x, y, r] of [[700, 820, 16], [380, 790, 12], [760, 930, 10], [330, 1060, 9]]) el("path", { d: estrella(x, y, r, r * .3, 4), fill: ORO }, s1);
+  // Escena 2: lazo rojo
+  lazo(mk("s2"), 540, 680, 72, 16);
+  // PREVENIR: escudo
+  const s3 = mk("w1");
+  el("path", { d: "M540 562 L612 590 V650 C612 700 582 728 540 746 C498 728 468 700 468 650 V590 Z", fill: "url(#gAzul)" }, s3);
+  el("path", { d: "M508 652 L532 676 L576 626", fill: "none", stroke: "#fff", "stroke-width": 11, "stroke-linecap": "round", "stroke-linejoin": "round" }, s3);
+  // DETECTAR: gota con signo de prueba
+  const s4 = mk("w2");
+  el("path", { d: "M540 560 C 575 615 602 650 602 688 A62 62 0 0 1 478 688 C 478 650 505 615 540 560 Z", fill: "url(#gRojo)" }, s4);
+  el("path", { d: "M540 664 V712 M516 688 H564", stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round" }, s4);
+  // TRATAR: cápsula
+  const s5 = mk("w3"), cg = el("g", { transform: "rotate(-35 540 650)" }, s5);
+  el("path", { d: "M540 618 H505 A32 32 0 0 0 505 682 H540 Z", fill: "url(#gAzul)" }, cg);
+  el("path", { d: "M540 618 H575 A32 32 0 0 1 575 682 H540 Z", fill: "#fff", stroke: "#0A4496", "stroke-width": 4 }, cg);
+  el("rect", { x: 473, y: 618, width: 134, height: 64, rx: 32, fill: "none", stroke: "#0A4496", "stroke-width": 4 }, cg);
+  // Mensaje clave: lazo rojo con destellos
+  const s6 = mk("s6"); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el("line", { x1: 540 + Math.cos(a) * 70, y1: 615 + Math.sin(a) * 70, x2: 540 + Math.cos(a) * (i % 2 ? 88 : 104), y2: 615 + Math.sin(a) * (i % 2 ? 88 : 104), stroke: ORO, "stroke-width": 4, "stroke-linecap": "round" }, s6); }
+  lazo(s6, 540, 630, 52, 13);
+})();
+function adornos(t) {
+  const entra = out((t - .2) / 1.6), sale = 1 - ease((t - (DURACION - 1)) / 1);
+  $("deco").style.opacity = sale;
+  $("garland").style.transform = `translateY(${-(1 - entra) * 180}px)`;
+  for (const b of BULBS) { const k = .55 + .45 * Math.sin(t * 2.4 + b.ph); b.halo.setAttribute("opacity", k); b.b.setAttribute("opacity", .75 + .25 * k); }
+  for (const h of HANG) {
+    const caida = out((t - .3 - h.ph * .15) / 1.8);
+    const ang = Math.sin(t * 1.3 + h.ph) * 4 + (1 - caida) * 10;
+    h.g.setAttribute("transform", `translate(0 ${-(1 - caida) * (h.len + 80)}) rotate(${ang.toFixed(2)} ${h.x} 0)`);
+  }
+  $("pines").style.transform = `translateY(${(1 - out((t - .6) / 1.8)) * 320}px)`;
+  const esc = { s1: vida(t, 2.6, 6), s2: vida(t, 6.3, 11.5), w1: vida(t, 11.6, 16.5), w2: vida(t, 16.6, 21.5), w3: vida(t, 21.6, 26.5), s6: vida(t, 26.8, 32.5) };
+  for (const id in esc) {
+    const v = esc[id], gi = ICON[id];
+    gi.setAttribute("opacity", v);
+    const cy = id === "s1" ? 900 : id === "s6" ? 620 : 650, sc = .7 + .3 * v, rot = Math.sin(t * 1.6) * 3;
+    gi.setAttribute("transform", `translate(540 ${cy}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(3)}) translate(-540 ${-cy})`);
+  }
+}
+
+const TRAMOS = ["p1", "p2", "p3"].map((id) => { const p = $(id), l = p.getTotalLength(); p.style.strokeDasharray = l; return { p, l }; });
+const LEN = TRAMOS.reduce((s, x) => s + x.l, 0);
+
+function render(t) {
+  fondo(t);
+  adornos(t);
+  // Escena 1 (0–6 s): el pulso dibuja el lazo rojo
+  const dibujo = ease((t - .4) / 2.8);
+  let rec = LEN * dibujo;
+  for (const { p, l } of TRAMOS) { const d = clamp(rec, 0, l); p.style.strokeDashoffset = l - d; rec -= l; }
+  const ps = 1 - ease((t - 5.2) / .8);
+  $("pulse").style.opacity = ps;
+  $("pulse").style.transform = `translateY(${-(t > 3 ? ease((t - 3) / 1.4) : 0) * 130}px)`;
+  texto("s1a", t, 2.9, 6, { track: .25, base: .18, dy: 30 });
+  texto("s1b", t, 3.6, 6, { dy: 30 });
+  // Escena 2 (6–11.5 s)
+  texto("s2a", t, 6.3, 11.5);
+  // Escenas 3–5: palabras clave
+  const W = [["w1", 11.5, 16.5], ["w2", 16.5, 21.5], ["w3", 21.5, 26.5]];
+  let regla = 0;
+  for (const [id, a, b] of W) {
+    texto(id, t, a + .1, b, { track: .35, base: .04, dy: 0, blur: 14 });
+    texto(id + "s", t, a + .7, b - .1, { dy: 24 });
+    regla = Math.max(regla, vida(t, a + .5, b - .15, 1, .5));
+  }
+  $("rule").style.width = (regla * 160) + "px";
+  // Escena 6 (26.5–32.5 s): lema con luz
+  texto("s6a", t, 26.8, 32.5);
+  texto("s6b", t, 27.6, 32.4, { dy: 24 });
+  const g = vida(t, 26.5, 33, 2, 1.2);
+  $("glow").style.opacity = g;
+  $("glow").style.transform = `scale(${.6 + .4 * out((t - 26.5) / 4)})`;
+  // Escena 7 (32.5–42 s): cierre con logo original
+  const lv = vida(t, 33, DURACION + 5, 1.6);
+  const lfin = 1 - ease((t - (DURACION - .9)) / .9);
+  $("logo").style.opacity = lv * lfin;
+  $("logo").style.transform = `translateX(-50%) scale(${1.04 - .04 * out((t - 33) / 6)})`;
+  $("logo").style.filter = `blur(${(1 - lv) * 8}px)`;
+  for (const [id, a] of [["s7a", 34.4], ["s7b", 35.2], ["s7c", 36]]) {
+    texto(id, t, a, DURACION + 5, { dy: 24 });
+    $(id).style.opacity = parseFloat($(id).style.opacity) * lfin;
+  }
+}
+window.DURACION = DURACION;
+window.render = render;
+// Vista previa en el navegador (sin ?grabar)
+if (!location.search.includes("grabar")) {
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURACION); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
