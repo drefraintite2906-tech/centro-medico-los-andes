@@ -11,13 +11,14 @@ export interface StoryCardProps {
   bullets?: string[];
   note?: string;
   footer: string;
+  headingSize?: number;
 }
 
 /**
  * Historia 1080×1920. Respeta las zonas seguras de Instagram:
  * nada importante en los 230 px superiores ni en los 260 px inferiores.
  */
-export const StoryCard: React.FC<StoryCardProps> = ({ logoSrc, icon, heading, intro, bullets, note, footer }) => {
+export const StoryCard: React.FC<StoryCardProps> = ({ logoSrc, icon, heading, intro, bullets, note, footer, headingSize = 80 }) => {
   const Icon = ICONS[icon];
   return (
     <AbsoluteFill style={{ background: `linear-gradient(170deg, ${brand.colors.navy700} 0%, ${brand.colors.navy} 55%, ${brand.colors.navy900} 100%)`, fontFamily: brand.fonts.body }}>
@@ -28,7 +29,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({ logoSrc, icon, heading, in
         <div style={{ width: 130, height: 130, borderRadius: '50%', background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon size={78} color={brand.colors.navy} strokeWidth={1.8} />
         </div>
-        <div style={{ fontFamily: brand.fonts.heading, fontWeight: 800, fontSize: 80, color: 'white', lineHeight: 1.08, marginTop: 26 }}>{heading}</div>
+        <div style={{ fontFamily: brand.fonts.heading, fontWeight: 800, fontSize: headingSize, color: 'white', lineHeight: 1.08, marginTop: 26 }}>{heading}</div>
         <div style={{ width: 130, height: 8, background: brand.colors.blue, borderRadius: 4, margin: '24px 0' }} />
         {intro && <div style={{ fontFamily: brand.fonts.secondary, fontWeight: 500, fontSize: 40, color: brand.colors.sky, lineHeight: 1.35 }}>{intro}</div>}
         {bullets && (

@@ -1,0 +1,27 @@
+{
+  "id": "estado-ocupacional",
+  "note": "Historia recurrente de salud ocupacional para empresas (3 veces por semana). Textos tomados del sitio web.",
+  "profilePhoto": false,
+  "highlights": [],
+  "stories": [
+    {
+      "file": "empresas",
+      "icon": "ocupacional",
+      "heading": "¿Tu empresa necesita evaluaciones médicas?",
+      "headingSize": 62,
+      "intro": "Servicios orientados por un médico especialista en Medicina del Trabajo.",
+      "bullets": [
+        "Ingreso, periódicas y retiro",
+        "Pruebas según los riesgos del puesto",
+        "Jornadas en sus instalaciones",
+        "Confidencialidad médica"
+      ],
+      "footer": "Cotiza por WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/_data/ocupacional.json (ventajas: Enfoque de Medicina del Trabajo, Evaluaciones según el riesgo, Todo en un mismo lugar, Atención en sus instalaciones, Confidencialidad médica)",
+        "Sitio web: src/content/ocupacional/evaluaciones-medicas-de-ingreso.md, evaluaciones-periodicas.md, evaluaciones-de-retiro.md",
+        "Sitio web: src/_data/clinica.json (WhatsApp)"
+      ]
+    }
+  ]
+}

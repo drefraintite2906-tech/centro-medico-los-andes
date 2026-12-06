@@ -9,7 +9,7 @@ interface StillsSpec {
   id: string;
   profilePhoto?: boolean;
   highlights: Array<{ file: string; label: string; icon: string }>;
-  stories?: Array<{ file: string; icon: string; heading: string; intro?: string; bullets?: string[]; note?: string; footer: string; sources: string[] }>;
+  stories?: Array<{ file: string; icon: string; heading: string; intro?: string; bullets?: string[]; note?: string; footer: string; headingSize?: number; sources: string[] }>;
 }
 
 const studioRoot = process.cwd();
