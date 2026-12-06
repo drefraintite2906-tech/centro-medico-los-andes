@@ -1,7 +1,9 @@
-import { Composition } from 'remotion';
+import { Composition, Still } from 'remotion';
 import { COMPOSITION_ID } from '../config/composition';
 import type { VideoProps } from '../core/plan';
 import { CmlaVideo } from './CmlaVideo';
+import { HighlightCover } from './stills/HighlightCover';
+import { ProfilePhoto } from './stills/ProfilePhoto';
 
 // Props de ejemplo solo para `npm run remotion:studio`. El render real recibe las props del brief.
 const sample: VideoProps = {
@@ -22,6 +24,9 @@ const sample: VideoProps = {
 };
 
 export const Root: React.FC = () => (
+  <>
+  <Still id="IgHighlightCover" component={HighlightCover} width={1080} height={1920} defaultProps={{ icon: 'servicios' as const }} />
+  <Still id="IgProfilePhoto" component={ProfilePhoto} width={1080} height={1080} defaultProps={{ logoSrc: 'brand/logo.jpg' }} />
   <Composition
     id={COMPOSITION_ID}
     component={CmlaVideo}
@@ -37,4 +42,5 @@ export const Root: React.FC = () => (
       durationInFrames: props.durationInFrames,
     })}
   />
+  </>
 );

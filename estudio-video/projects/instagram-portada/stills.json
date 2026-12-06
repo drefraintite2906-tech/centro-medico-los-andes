@@ -1,0 +1,18 @@
+{
+  "id": "instagram-portada",
+  "note": "Foto de perfil y portadas de historias destacadas para @centromedico.losandes. Pendiente de aprobación del usuario.",
+  "profilePhoto": true,
+  "highlights": [
+    { "file": "01-servicios", "label": "Servicios", "icon": "servicios" },
+    { "file": "02-citas", "label": "Citas", "icon": "citas" },
+    { "file": "03-medicina-general", "label": "Medicina general", "icon": "medicina-general" },
+    { "file": "04-especialistas", "label": "Especialistas", "icon": "especialistas" },
+    { "file": "05-laboratorio", "label": "Laboratorio", "icon": "laboratorio" },
+    { "file": "06-ultrasonidos", "label": "Ultrasonidos", "icon": "ultrasonidos" },
+    { "file": "07-odontologia", "label": "Odontología", "icon": "odontologia" },
+    { "file": "08-ocupacional", "label": "Ocupacional", "icon": "ocupacional" },
+    { "file": "09-temas-salud", "label": "Temas de salud", "icon": "temas-salud" },
+    { "file": "10-horario", "label": "Horario", "icon": "horario" },
+    { "file": "11-ubicacion", "label": "Ubicación", "icon": "ubicacion" }
+  ]
+}
