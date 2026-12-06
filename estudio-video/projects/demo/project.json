@@ -1,0 +1,84 @@
+{
+  "id": "demo",
+  "title": "Demo institucional — servicios de Centro Médico Los Andes",
+  "objective": "Probar el pipeline: video corto institucional que presenta los servicios e invita a agendar por WhatsApp.",
+  "audience": "Pacientes y familias de la zona (público general, Panamá).",
+  "platform": "Instagram Reels / Historias / WhatsApp Estados",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "targetDurationSec": 20,
+  "language": "es-PA",
+  "cta": "Agenda tu cita por WhatsApp",
+  "contact": {
+    "whatsapp": {
+      "value": "+507 6056-8129",
+      "source": "Sitio web: src/_data/clinica.json (whatsapp_visible). Confirmar vigencia con la clínica.",
+      "approved": false
+    },
+    "phones": {
+      "value": "237-9094 / 237-6615",
+      "source": "Sitio web: src/_data/clinica.json (telefonos). Confirmar vigencia con la clínica.",
+      "approved": false
+    },
+    "instagram": {
+      "value": "centromedico.losandes",
+      "source": "Sitio web: src/_data/clinica.json (instagram). Confirmar vigencia con la clínica.",
+      "approved": false
+    }
+  },
+  "approvals": {
+    "script": { "approved": false, "notes": "Pendiente de revisión por la dirección de la clínica." },
+    "storyboard": { "approved": false },
+    "medicalReview": { "approved": false, "notes": "La demo no contiene consejos médicos." },
+    "consent": { "approved": false, "notes": "Falta el video real de recepción y el consentimiento del personal que aparezca." },
+    "finalCut": { "approved": false }
+  },
+  "scenes": [
+    {
+      "id": "s1-logo",
+      "type": "logo",
+      "durationSec": 3,
+      "heading": "Tu Salud es Primero",
+      "voiceover": "Centro Médico Los Andes. Tu salud es primero."
+    },
+    {
+      "id": "s2-titulo",
+      "type": "title",
+      "durationSec": 3.5,
+      "heading": "Atención integral para ti y tu familia",
+      "body": "Medicina general, especialistas, odontología, laboratorio y ultrasonidos en un mismo lugar.",
+      "voiceover": "Atención integral para ti y tu familia, en un mismo lugar."
+    },
+    {
+      "id": "s3-servicios",
+      "type": "bullets",
+      "durationSec": 4.5,
+      "heading": "Nuestros servicios",
+      "bullets": [
+        "Medicina general",
+        "Especialidades médicas",
+        "Odontología",
+        "Laboratorio clínico",
+        "Ultrasonidos",
+        "Salud ocupacional"
+      ],
+      "voiceover": "Medicina general, especialidades, odontología, laboratorio clínico, ultrasonidos y salud ocupacional."
+    },
+    {
+      "id": "s4-recepcion",
+      "type": "media",
+      "durationSec": 3.5,
+      "heading": "Te esperamos",
+      "asset": "video-recepcion",
+      "voiceover": "Te esperamos."
+    },
+    {
+      "id": "s5-cta",
+      "type": "cta",
+      "durationSec": 5.5,
+      "heading": "Agenda tu cita",
+      "body": "Escríbenos por WhatsApp",
+      "voiceover": "Agenda tu cita por WhatsApp."
+    }
+  ]
+}

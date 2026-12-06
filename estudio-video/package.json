@@ -7,14 +7,19 @@
     "validate": "tsx src/cli/validate.ts",
     "render": "tsx src/cli/render.ts",
     "test": "node --import tsx --test tests/*.test.ts",
-    "remotion:studio": "remotion studio src/remotion/index.ts"
+    "remotion:studio": "remotion studio src/remotion/index.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "@remotion/google-fonts": "^4.0.0",
-    "remotion": "^4.0.0",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "remotion": "4.0.548",
     "zod": "^3.23.8"
   },
   "devDependencies": {

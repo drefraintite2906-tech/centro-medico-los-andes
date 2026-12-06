@@ -26,11 +26,22 @@ Starter project for a modular audiovisual production studio coordinated by Claud
 npm install
 cp .env.example .env
 npm test
-npm run validate -- projects/demo/project.json
-npm run render -- projects/demo/project.json
+npm run typecheck
+npm run validate -- projects/demo/project.json --draft
+npm run render -- projects/demo/project.json --draft
 ```
 
-The rendered file is written to `output/demo.mp4`.
+The demo is a **draft** (no human approvals, one placeholder scene, contact data not yet confirmed), so it renders with a "BORRADOR · NO PUBLICAR" watermark to `output/demo-borrador.mp4`, plus `output/demo-borrador.report.json` and one QC frame per scene in `output/demo-borrador-qc/`. Without `--draft`, validation and render fail until every approval is recorded and no placeholders remain; the final file is then `output/<id>.mp4`.
+
+### Render modes and gates
+
+| | `--draft` | final (default) |
+|---|---|---|
+| Missing approvals / placeholders / unapproved contact data | warning | error, render stops |
+| `existing` asset whose file is missing or empty | error | error |
+| Watermark | yes | no |
+
+Brand fonts (Montserrat, Poppins, Open Sans, SIL OFL) are bundled from `@fontsource/*` so renders do not depend on Google Fonts at render time.
 
 The demo intentionally uses generated typography and shapes, not fabricated patient footage or an unconfigured AI provider. It proves the pipeline and produces a playable MP4. Replace demo scenes with licensed clinic assets or generated clips to create a finished campaign.
 
@@ -46,7 +57,7 @@ No API key is included. The current adapters are interfaces/stubs and will fail 
 
 ## Brand configuration
 
-Update `projects/demo/project.json` and `src/config/brand.ts` with the clinic's approved logo, contact details, typography and exact brand colors. Do not invent or substitute the clinic logo. The demo uses a configurable blue-and-white palette.
+The official logo is `assets/logos/logo-cmla.jpg` (copied from the clinic's website, see `assets/logos/README.md`; a transparent high-resolution PNG/SVG is still pending). Colors in `src/config/brand.ts` come from the website stylesheet. Update `projects/<id>/project.json` and `src/config/brand.ts` with the clinic's approved logo, contact details, typography and exact brand colors. Do not invent or substitute the clinic logo. The demo uses a configurable blue-and-white palette.
 
 ## Production safety
 
@@ -61,8 +72,9 @@ Update `projects/demo/project.json` and `src/config/brand.ts` with the clinic's 
 ## Project structure
 
 ```text
-.claude/skills/       Claude Code production skills
-projects/demo/        Editable video brief and asset manifest
+.claude/skills/       Claude Code production skills (01-brief … 10-entrega)
+assets/logos/         Official logo (do not recreate)
+projects/demo/        Editable video brief, asset manifest and storyboard
 src/config/           Brand and render configuration
 src/core/             Manifest validation and render planning
 src/providers/        AI provider contracts and adapters

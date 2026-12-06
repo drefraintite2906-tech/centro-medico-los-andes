@@ -1,0 +1,12 @@
+{
+  "assets": [
+    {
+      "id": "video-recepcion",
+      "kind": "video",
+      "status": "placeholder",
+      "description": "Video real de la recepción de la clínica (4–5 s, vertical)",
+      "source": "Pendiente: grabar en la clínica.",
+      "consent": "Pendiente: autorización escrita de toda persona identificable."
+    }
+  ]
+}
