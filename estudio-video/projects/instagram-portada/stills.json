@@ -3,16 +3,201 @@
   "note": "Foto de perfil y portadas de historias destacadas para @centromedico.losandes. Pendiente de aprobación del usuario.",
   "profilePhoto": true,
   "highlights": [
-    { "file": "01-servicios", "label": "Servicios", "icon": "servicios" },
-    { "file": "02-citas", "label": "Citas", "icon": "citas" },
-    { "file": "03-medicina-general", "label": "Medicina general", "icon": "medicina-general" },
-    { "file": "04-especialistas", "label": "Especialistas", "icon": "especialistas" },
-    { "file": "05-laboratorio", "label": "Laboratorio", "icon": "laboratorio" },
-    { "file": "06-ultrasonidos", "label": "Ultrasonidos", "icon": "ultrasonidos" },
-    { "file": "07-odontologia", "label": "Odontología", "icon": "odontologia" },
-    { "file": "08-ocupacional", "label": "Ocupacional", "icon": "ocupacional" },
-    { "file": "09-temas-salud", "label": "Temas de salud", "icon": "temas-salud" },
-    { "file": "10-horario", "label": "Horario", "icon": "horario" },
-    { "file": "11-ubicacion", "label": "Ubicación", "icon": "ubicacion" }
+    {
+      "file": "01-servicios",
+      "label": "Servicios",
+      "icon": "servicios"
+    },
+    {
+      "file": "02-citas",
+      "label": "Citas",
+      "icon": "citas"
+    },
+    {
+      "file": "03-medicina-general",
+      "label": "Medicina general",
+      "icon": "medicina-general"
+    },
+    {
+      "file": "04-especialistas",
+      "label": "Especialistas",
+      "icon": "especialistas"
+    },
+    {
+      "file": "05-laboratorio",
+      "label": "Laboratorio",
+      "icon": "laboratorio"
+    },
+    {
+      "file": "06-ultrasonidos",
+      "label": "Ultrasonidos",
+      "icon": "ultrasonidos"
+    },
+    {
+      "file": "07-odontologia",
+      "label": "Odontología",
+      "icon": "odontologia"
+    },
+    {
+      "file": "08-ocupacional",
+      "label": "Ocupacional",
+      "icon": "ocupacional"
+    },
+    {
+      "file": "09-temas-salud",
+      "label": "Temas de salud",
+      "icon": "temas-salud"
+    },
+    {
+      "file": "10-horario",
+      "label": "Horario",
+      "icon": "horario"
+    },
+    {
+      "file": "11-ubicacion",
+      "label": "Ubicación",
+      "icon": "ubicacion"
+    }
+  ],
+  "stories": [
+    {
+      "file": "01-servicios",
+      "icon": "servicios",
+      "heading": "Nuestros servicios",
+      "bullets": [
+        "Medicina general",
+        "Especialistas",
+        "Odontología",
+        "Laboratorio clínico",
+        "Ultrasonidos",
+        "Salud ocupacional"
+      ],
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Bio y publicaciones de Instagram",
+        "Sitio web: especialidades, laboratorio, ocupacional"
+      ]
+    },
+    {
+      "file": "02-citas",
+      "icon": "citas",
+      "heading": "Agenda tu cita",
+      "bullets": [
+        "WhatsApp: +507 6056-8129",
+        "Teléfonos: 237-9094 / 237-6615",
+        "También en CliniWeb"
+      ],
+      "note": "Escríbenos y te ayudamos a elegir el servicio que necesitas",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/_data/clinica.json",
+        "Publicación fijada de Instagram (CliniWeb)"
+      ]
+    },
+    {
+      "file": "03-medicina-general",
+      "icon": "medicina-general",
+      "heading": "Medicina general",
+      "intro": "Tu primer contacto con la salud: consulta para adultos, adolescentes y niños, chequeos preventivos, control de enfermedades crónicas y referencia oportuna al especialista.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/especialidades/medicina-general.md"
+      ]
+    },
+    {
+      "file": "04-especialistas",
+      "icon": "especialistas",
+      "heading": "Especialistas",
+      "bullets": [
+        "Odontología",
+        "Nutrición",
+        "Ortopedia",
+        "Psicología",
+        "Psiquiatría"
+      ],
+      "note": "Y otras especialidades. Consulta disponibilidad.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/especialidades/*.md (publicado: true)"
+      ]
+    },
+    {
+      "file": "05-laboratorio",
+      "icon": "laboratorio",
+      "heading": "Laboratorio clínico",
+      "bullets": [
+        "Exámenes de sangre",
+        "Exámenes de orina y heces",
+        "Electrocardiogramas",
+        "Otros estudios diagnósticos"
+      ],
+      "note": "Cada prueba tiene indicaciones propias. Consúltanos antes de tu visita.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/laboratorio/*.md"
+      ]
+    },
+    {
+      "file": "06-ultrasonidos",
+      "icon": "ultrasonidos",
+      "heading": "Ultrasonidos",
+      "intro": "Estudios de imagen no invasivos, como ultrasonido abdominal, pélvico, obstétrico, renal, de tiroides y de partes blandas, según disponibilidad.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/laboratorio/ultrasonidos.md"
+      ]
+    },
+    {
+      "file": "07-odontologia",
+      "icon": "odontologia",
+      "heading": "Odontología",
+      "intro": "Cuidado integral de tu salud bucal: evaluación, limpieza dental, restauraciones y tratamientos para toda la familia.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/especialidades/odontologia.md"
+      ]
+    },
+    {
+      "file": "08-ocupacional",
+      "icon": "ocupacional",
+      "heading": "Salud ocupacional",
+      "bullets": [
+        "Evaluaciones de ingreso, periódicas y retiro",
+        "Certificación de aptitud laboral",
+        "Audiometría y espirometría",
+        "Vigilancia de la salud",
+        "Capacitaciones en salud y seguridad"
+      ],
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Sitio web: src/content/ocupacional/*.md"
+      ],
+      "intro": "Para empresas"
+    },
+    {
+      "file": "09-horario",
+      "icon": "horario",
+      "heading": "Horario",
+      "bullets": [
+        "Lunes a sábado: 8:00 a. m. a 8:00 p. m.",
+        "Domingos y feriados: 9:00 a. m. a 5:00 p. m."
+      ],
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Bio de Instagram",
+        "Sitio web: src/_data/clinica.json (horarios)"
+      ]
+    },
+    {
+      "file": "10-ubicacion",
+      "icon": "ubicacion",
+      "heading": "Ubicación",
+      "intro": "Centro Comercial Los Andes, local B15, frente a Doit Center, San Miguelito.",
+      "footer": "WhatsApp +507 6056-8129",
+      "sources": [
+        "Dirección del perfil de Instagram",
+        "Sitio web: src/_data/clinica.json (direccion)"
+      ]
+    }
   ]
 }
