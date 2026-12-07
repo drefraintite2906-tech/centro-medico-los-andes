@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Día Mundial del Cáncer Bucal – CMLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1d4f9c;      /* azul del logo (confirmar HEX con archivo original) */
+    --azul-osc:#0f2f63;
+    --azul-claro:#e9f0fb;
+    --borgona:#8a1f3d;   /* lazo de concienciación del cáncer bucal (borgoña y marfil) */
+    --marfil:#fbf6ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ccc;display:flex;flex-direction:column;gap:40px;align-items:center;padding:40px 0}
+  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;font-family:'Open Sans',sans-serif;color:var(--azul-osc)}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.05}
+  .sub{font-family:'Poppins',sans-serif;font-weight:500}
+  .logo-bar{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 70px;border-top:6px solid var(--azul)}
+  .logo-bar img{height:100px}
+  .logo-bar .handle{font-family:'Poppins';font-weight:500;font-size:28px;color:var(--azul)}
+  .num{position:absolute;top:60px;right:70px;font-family:'Poppins';font-weight:600;font-size:26px;color:var(--azul);opacity:.7}
+  .ribbon{width:70px;height:110px}
+  .tag{display:inline-block;font-family:'Poppins';font-weight:600;font-size:26px;letter-spacing:3px;text-transform:uppercase;color:var(--borgona);margin-bottom:24px}
+
+  /* PORTADA */
+  .s1{background:linear-gradient(160deg,var(--azul) 0%,var(--azul-osc) 100%);color:#fff}
+  .s1 .glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);top:-250px;right:-300px}
+  .s1 .content{position:absolute;top:150px;left:90px;right:90px}
+  .s1 .tag{color:#ffd9e3}
+  .s1 h1{font-size:118px;margin:10px 0 40px}
+  .s1 h1 span{color:#ffd9e3}
+  .s1 .sub{font-size:44px;line-height:1.3;max-width:820px;opacity:.95}
+  .s1 .bigribbon{position:absolute;right:90px;top:150px;width:150px;height:240px}
+  .s1 .pill{margin-top:60px;display:inline-block;background:#fff;color:var(--azul);font-family:'Montserrat';font-weight:700;font-size:34px;padding:22px 40px;border-radius:60px}
+  .s1 .swipe{position:absolute;bottom:200px;left:90px;font-family:'Poppins';font-size:30px;opacity:.85}
+
+  /* LISTAS */
+  .inner{position:absolute;top:95px;left:90px;right:90px}
+  .inner h2{font-size:70px;color:var(--azul);margin-bottom:16px}
+  .inner .lead{font-family:'Poppins';font-weight:500;font-size:34px;line-height:1.35;color:#3a4a66;margin-bottom:34px}
+  .inner .lead b{color:var(--borgona)}
+  .items{display:flex;flex-direction:column;gap:16px}
+  .item{display:flex;align-items:center;gap:28px;background:var(--azul-claro);border-radius:26px;padding:18px 30px}
+  .item .ic{flex:0 0 74px;height:74px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:800;font-size:38px}
+  .item p{font-size:31px;line-height:1.3;color:var(--azul-osc)}
+  .item p b{font-family:'Montserrat';font-weight:700}
+  .s2 .item .ic{background:var(--borgona)}
+  .s2 .item{background:#fbeef1}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:var(--azul-claro);border-radius:28px;padding:28px 30px}
+  .card .emo{font-size:52px;margin-bottom:8px}
+  .card h3{font-size:36px;color:var(--azul);margin-bottom:10px}
+  .card p{font-size:27px;line-height:1.35;color:#3a4a66}
+  .note{margin-top:26px;font-size:26px;color:#55627a;font-style:italic}
+
+  /* AUTOEXAMEN */
+  .s4{background:var(--marfil)}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .step{background:#fff;border-radius:26px;padding:28px 30px;box-shadow:0 6px 20px rgba(15,47,99,.07)}
+  .step .n{font-family:'Montserrat';font-weight:800;font-size:54px;color:var(--borgona);line-height:1}
+  .step h3{font-size:32px;color:var(--azul);margin:8px 0 8px}
+  .step p{font-size:26px;line-height:1.35;color:#3a4a66}
+
+  /* CIERRE */
+  .s5 .top{position:absolute;inset:0 0 auto 0;height:820px;background:linear-gradient(160deg,var(--azul),var(--azul-osc));color:#fff;padding:120px 90px 0}
+  .s5 h2{font-size:84px;margin-bottom:30px}
+  .s5 .sub{font-size:38px;line-height:1.35;opacity:.95;max-width:880px}
+  .s5 .cta{display:inline-block;margin-top:50px;background:#fff;color:var(--azul);font-family:'Montserrat';font-weight:800;font-size:40px;padding:26px 46px;border-radius:70px}
+  .s5 .info{position:absolute;top:870px;left:90px;right:70px;font-size:27px;line-height:1.55;color:var(--azul-osc)}
+  .s5 .info b{font-family:'Montserrat';color:var(--azul)}
+  .s5 .lema{font-family:'Poppins';font-weight:500;font-style:italic;color:var(--borgona);font-size:30px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="lazo" viewBox="0 0 100 160">
+      <path d="M50 8c-18 0-30 14-30 30 0 14 8 26 18 40L12 150l22 6 16-46 16 46 22-6-26-72c10-14 18-26 18-40C80 22 68 8 50 8zm0 18c8 0 12 6 12 13 0 8-5 16-12 26-7-10-12-18-12-26 0-7 4-13 12-13z" fill="#8a1f3d"/>
+      <path d="M50 26c8 0 12 6 12 13 0 8-5 16-12 26-7-10-12-18-12-26 0-7 4-13 12-13z" fill="#fbf6ee"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 PORTADA -->
+<section class="slide s1" id="s1">
+  <div class="glow"></div>
+  <svg class="bigribbon"><use href="#lazo"/></svg>
+  <div class="content">
+    <div class="tag">Día Mundial del</div>
+    <h1>Cáncer<br><span>Bucal</span></h1>
+    <p class="sub">Tu boca también habla de tu salud. Aprende a escucharla: detectar a tiempo marca la diferencia.</p>
+    <div class="pill">Revisa · Previene · Consulta</div>
+  </div>
+  <div class="swipe">Desliza para conocer las señales →</div>
+  <div class="logo-bar"><img src="logo.jpg" alt="Centro Médico Los Andes"><span class="handle">@centromedico.losandes</span></div>
+</section>
+
+<!-- 2 SEÑALES -->
+<section class="slide s2" id="s2">
+  <div class="num">2/5</div>
+  <div class="inner">
+    <div class="tag">Señales de alerta</div>
+    <h2>¿Algo en tu boca<br>no se va?</h2>
+    <p class="lead">Consulta si notas cualquiera de estas señales por <b>más de 2 semanas</b>:</p>
+    <div class="items">
+      <div class="item"><div class="ic">1</div><p><b>Llaga o úlcera</b> que no cicatriza</p></div>
+      <div class="item"><div class="ic">2</div><p><b>Manchas blancas o rojas</b> en encías, lengua, mejillas o paladar</p></div>
+      <div class="item"><div class="ic">3</div><p><b>Bulto o endurecimiento</b> en la boca, labios o cuello</p></div>
+      <div class="item"><div class="ic">4</div><p><b>Dolor o dificultad</b> para masticar, tragar o hablar</p></div>
+      <div class="item"><div class="ic">5</div><p><b>Sangrado, adormecimiento</b> o un diente que se afloja sin causa</p></div>
+    </div>
+  </div>
+  <div class="logo-bar"><img src="logo.jpg" alt="Centro Médico Los Andes"><span class="handle">@centromedico.losandes</span></div>
+</section>
+
+<!-- 3 FACTORES DE RIESGO -->
+<section class="slide s3" id="s3">
+  <div class="num">3/5</div>
+  <div class="inner">
+    <div class="tag">Factores de riesgo</div>
+    <h2>Lo que aumenta el riesgo</h2>
+    <p class="lead">Conocerlos es el primer paso para cuidarte.</p>
+    <div class="grid">
+      <div class="card"><div class="emo">🚭</div><h3>Tabaco</h3><p>Fumar, vapear o mascar tabaco.</p></div>
+      <div class="card"><div class="emo">🍺</div><h3>Alcohol</h3><p>El consumo frecuente; el riesgo se multiplica si se combina con tabaco.</p></div>
+      <div class="card"><div class="emo">🦠</div><h3>VPH</h3><p>El virus del papiloma humano se asocia a cáncer de garganta y boca.</p></div>
+      <div class="card"><div class="emo">☀️</div><h3>Sol en los labios</h3><p>Exposición prolongada sin protección.</p></div>
+    </div>
+    <p class="note">También influyen la edad, una higiene bucal deficiente y las prótesis que lastiman.</p>
+  </div>
+  <div class="logo-bar"><img src="logo.jpg" alt="Centro Médico Los Andes"><span class="handle">@centromedico.losandes</span></div>
+</section>
+
+<!-- 4 AUTOEXAMEN -->
+<section class="slide s4" id="s4">
+  <div class="num">4/5</div>
+  <div class="inner">
+    <div class="tag">Autoexamen mensual</div>
+    <h2>Revísate en 2 minutos</h2>
+    <p class="lead">Frente a un espejo, con buena luz y sin prótesis:</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Labios</h3><p>Por fuera y por dentro: busca cambios de color o llagas.</p></div>
+      <div class="step"><div class="n">2</div><h3>Encías y mejillas</h3><p>Separa con los dedos y observa el interior.</p></div>
+      <div class="step"><div class="n">3</div><h3>Lengua</h3><p>Sácala, muévela a los lados y mira debajo.</p></div>
+      <div class="step"><div class="n">4</div><h3>Piso de la boca</h3><p>Lengua arriba: revisa y palpa suavemente.</p></div>
+      <div class="step"><div class="n">5</div><h3>Paladar</h3><p>Cabeza hacia atrás, boca bien abierta.</p></div>
+      <div class="step"><div class="n">6</div><h3>Cuello</h3><p>Palpa ambos lados buscando bultos.</p></div>
+    </div>
+  </div>
+  <div class="logo-bar"><img src="logo.jpg" alt="Centro Médico Los Andes"><span class="handle">@centromedico.losandes</span></div>
+</section>
+
+<!-- 5 CIERRE -->
+<section class="slide s5" id="s5">
+  <div class="top">
+    <h2>Tu sonrisa merece atención a tiempo</h2>
+    <p class="sub">En nuestra área de Odontología revisamos tu boca con calma y te orientamos si algo necesita estudio.</p>
+    <div class="cta">Agenda tu revisión</div>
+  </div>
+  <div class="info">
+    <p><b>WhatsApp:</b> +507 6056-8129 &nbsp;·&nbsp; <b>Tel.:</b> 237-9094</p>
+    <p><b>Dónde:</b> C. C. Los Andes, local B15, frente a Doit Center</p>
+    <p><b>Horario:</b> Lun. a sáb. 8:00 a. m. – 8:00 p. m.<br>Domingos y feriados 9:00 a. m. – 5:00 p. m.</p>
+    <p class="lema">"Brillamos para que tu salud sea luz"</p>
+  </div>
+  <div class="logo-bar"><img src="logo.jpg" alt="Centro Médico Los Andes"><span class="handle">@centromedico.losandes</span></div>
+</section>
+
+</body>
+</html>
